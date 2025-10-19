@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DURABLE FURNITURES - Premium Furniture & Home Decor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8B4513; /* Saddle Brown */
+            --secondary: #D2B48C; /* Tan */
+            --accent: #654321; /* Darker Brown */
+            --light: #F5F5F5;
+            --dark: #333;
+            --text: #2C2C2C;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            border-radius: 40px;
+        }
+
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+            border-radius: 40px;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none; /* Ensure button style consistency */
+            cursor: pointer; /* Ensure button style consistency */
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Brand Filter */
+        .brand-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .brand-btn {
+            background-color: white;
+            border: 2px solid var(--secondary);
+            padding: 10px 20px;
+            margin: 5px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .brand-btn.active,
+        .brand-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .price-badge {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-brand {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .product-features {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Added for better mobile layout */
+            gap: 8px;
+        }
+
+        .view-details,
+        .compare-btn,
+        .add-to-cart-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            white-space: nowrap; /* Prevent wrapping */
+        }
+
+        .view-details i,
+        .compare-btn i,
+        .add-to-cart-btn i {
+            margin-right: 6px;
+        }
+
+        .add-to-cart-btn {
+            padding: 6px 10px;
+            border-radius: 4px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .compare-btn {
+            /* Ensures it looks like a secondary action */
+            color: #666; 
+            border: 1px solid #ccc;
+            padding: 6px;
+            border-radius: 4px;
+        }
+        
+        .compare-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .compare-btn.compared {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .compare-btn.compared:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Shopping Cart */
+        .cart-container {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-container.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;    
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+            background-color: #f9f9f9;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .quantity-btn {
+            background: #f5f5f5;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 5px;
+            padding: 2px;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #900;
+            cursor: pointer;
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+        .remove-item:hover{
+            color: #654321;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--accent);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Empty Cart Message */
+        .empty-cart-message {
+            text-align: center;
+            color: #666;
+            padding-top: 50px;
+        }
+        
+        /* Compare Section */
+        .compare-section {
+            background-color: #f9f9f9;
+        }
+
+        .compare-table-container {
+            overflow-x: auto;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 700px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .compare-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .compare-product-header {
+            background-color: var(--secondary);
+            color: var(--dark);
+            text-align: center;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .remove-comparison {
+            background: transparent;
+            border: none;
+            color: #900;
+            font-weight: 700;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+        
+        .compare-product-image {
+            max-width: 100px;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .compare-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .empty-comparison-message {
+            text-align: center;
+            color: #666;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        /* Overriding for native emojis to match the original code */
+        .contact-card > i { 
+            font-size: 2.5rem;
+            color: unset; /* Use the emoji's native color */
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .email-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: #fff;
+        }
+
+
+  /* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    /* *** MODIFIED FOR 4-COLUMN SINGLE ROW *** */
+    display: flex; /* 1. Enable Flexbox */
+    justify-content: space-between; /* 2. Distribute space evenly */
+    gap: 20px; /* Space between columns */
+    margin-bottom: 30px;
+    /* *** END MODIFICATION *** */
+}
+
+.footer-column {
+    /* *** MODIFIED FOR 4-COLUMN SINGLE ROW *** */
+    /* Set the width for each column to be approximately 1/4 of the space, 
+       allowing for the 'gap' above. */
+    flex-basis: calc(25% - 15px); 
+    flex-grow: 1; /* Allow them to grow if space is available */
+    /* *** END MODIFICATION *** */
+}
+
+.footer-column h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--secondary);
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0; /* Ensures links start at the left edge */
+}
+
+/* Style for the social media icons in the last column */
+.footer-column:last-child ul {
+    /* Overwrite to ensure the social icons are horizontal */
+    display: flex; 
+    margin-top: 20px; /* Add some space above the icons */
+}
+
+.footer-column:last-child ul li {
+    /* Ensure social icons are in a row */
+    display: inline-block; 
+    margin-bottom: 0; /* Remove vertical spacing */
+    margin-right: 10px; /* Add horizontal space between icons */
+}
+
+.footer-column ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: white;
+}
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            position: relative;
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            z-index: 10;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .modal-product-image {
+            max-width: 260px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .modal-product-image img {
+            width: 100%;
+            border-radius: 6px
+        }
+
+        .modal-product-details {
+            flex-grow: 1;
+        }
+
+        .modal-product-details ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .modal-product-details ul li {
+            margin-bottom: 5px;
+        }
+
+        .modal-actions .btn {
+            margin-right: 10px;
+        }
+
+        /* Order Form Styles */
+        .order-form {
+            padding: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .order-summary {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .compare-table {
+                font-size: 0.9rem;
+            }
+
+            .compare-table th,
+            .compare-table td {
+                padding: 10px;
+            }
+
+            .cart-container {
+                width: 100%;
+                right: -100%;
+            }
+
+            .modal-body {
+                flex-direction: column;
+            }
+
+            .modal-product-image {
+                max-width: 100%;
+                order: -1;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .modal-actions .btn {
+                margin-bottom: 10px;
+                display: block;
+            }
+        }
+        .logo a {
+    /* To allow the image and h1 to sit next to each other */
+    display: flex;
+    align-items: center; /* Vertically center them */
+    text-decoration: none; /* Remove underline from the link */
+    color: inherit; /* Inherit text color */
+}
+
+.logo h1 {
+    /* Remove the default block behavior */
+    display: inline-block;
+    /* Optional: Add some space between the image and the text */
+    margin-left: 10px;
+    /* Reset other default h1 margins if necessary */
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 1.5em; /* Adjust size as needed */
+}
+.header-container {
+    /* Use Flexbox for horizontal alignment */
+    display: flex;
+    /* Space out the logo and the navigation */
+    justify-content: space-between;
+    /* Vertically align the logo and navigation links */
+    align-items: center;
+    /* Optional: Add some padding/margins */
+    padding: 10px 20px;
+}
+
+/* Ensure the navigation list is also horizontal */
+#main-nav {
+    display: flex;
+    list-style: none; /* Remove bullet points */
+    margin: 0;
+    padding: 0;
+}
+
+#main-nav li {
+    /* Space between navigation links */
+    margin-left: 20px;
+}
+/* 1. Target the social icons list container */
+.social-links {
+    /* Remove default list styling (bullets, left padding/margin) */
+    list-style: none; 
+    padding: 0;  
+    
+    /* Enable Flexbox to align items horizontally */
+    display: flex; 
+    
+    /* PUSH all the icons to the right side of the column */
+    justify-content: center; 
+    
+    /* Ensure the list takes up the full available width of the column */
+    width: 40%; 
+}
+
+/* 2. Style the individual list items (the icons) */
+.social-links li {
+    /* Clear any default margins that might interfere */
+    margin: 0;
+    
+    /* Add space between the icons. Use margin-left to maintain right alignment. */
+    margin-left: 10px; 
+}
+/* ... around line 496 in your provided CSS */
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: none; /* Hidden by default on large screens */
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ... inside @media (max-width: 768px) { ... } */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Shown on small screens */
+    }
+
+    nav ul {
+        display: flex; /* Hidden by default on small screens */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 🔑 THE CRUCIAL TOGGLE CLASS */
+    nav ul.show {
+        display: flex; /* Overrides 'display: none' when JavaScript adds the 'show' class */
+    }
+    /* ... rest of your media query styles */
+}
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Shows the button */
+    }
+
+    nav ul {
+        display: none; /* Hides the menu */
+        /* ... mobile positioning styles ... */
+    }
+
+    nav ul.show {
+        display: flex; /* Overrides the 'display: none' when JS adds the class */
+    }
+    /* ... rest of your media query styles ... */
+}
+#floating-compare-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        #floating-compare-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+        }
+        
+        #floating-compare-btn .compare-count {
+            background: white;
+            color: var(--accent);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        /* NEW: Notification Styles */
+        .custom-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            font-weight: 500;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-container">
+            
+            <div class="logo">
+                <a href="#home">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/007/092/492/small/furniture-logo-design-vector.jpg">
+                    <h1>DURABLE FURNITURES</h1>
+                </a>
+            </div>
+            <div class="menu-toggle"></div>
+            <nav>
+                <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                    <ul id="main-nav-list">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#compare">Compare</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    <li><a href="login.html" target="_blank">Sign Up</a></li>
+                    <li class="cart-icon">
+                        <a href="#" id="cart-toggle">🛒 Cart <span class="cart-count">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="cart-container" id="shopping-cart">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button class="close-cart" id="close-cart-btn">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+            <p class="empty-cart-message">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Premium Furniture for Your Home</h2>
+            <p>Discover our exclusive collection of high-quality furniture and home decor items that combine style,
+                comfort, and durability.</p>
+            <a href="#products" class="btn">Explore Products</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About DURABLE FURNITURES</h2>
+            </div>
+            <div class="about-content">
+                <p>For over three decades, DURABLE FURNITURES has been providing customers with premium quality
+                    furniture that stands the test of time. Our commitment to craftsmanship, quality materials, and
+                    exceptional design has made us a trusted name in home furnishings.</p>
+                <p>We offer a wide range of furniture styles from contemporary to classic, ensuring there's something
+                    for every taste and budget. Our showroom features pieces from top brands including **DURIAN**, **IKEA**,
+                    **Ashley**, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products</h2>
+            </div>
+
+            <div class="brand-filter" id="all_brands">
+                <button class="brand-btn active" data-brand="all">All Brands</button>
+                <button class="brand-btn" data-brand="durian">DURIAN</button>
+                <button class="brand-btn" data-brand="ikea">IKEA</button>
+                <button class="brand-btn" data-brand="ashley">Ashley</button>
+                <button class="brand-btn" data-brand="ethan">Ethan Allen</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="compare" class="compare-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Compare Products</h2>
+
+            <div class="compare-content">
+                <p>Select up to four products to compare their features and find the perfect match for your needs.</p>
+
+                <div class="compare-table-container">
+                    <table class="compare-table" id="compare-table">
+                        <thead>
+                            <tr id="compare-product-headers">
+                                <th>Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compare-table-body">
+                            <tr class="empty-comparison-message-row">
+                                <td colspan="5" class="empty-comparison-message">Click the 'Add to Compare' button on any product card to begin comparison.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="compare-actions">
+                    <button id="clear-comparison-btn" class="btn" style="display: none;">Clear Comparison</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i>📍</i> 
+                    <h3>Visit Our Showroom</h3>
+                    <p>123 Furniture Avenue<br>Design District<br>Cityville, ST 12345</p>
+                </div>
+
+                <div class="contact-card">
+                    <i>📞</i>
+                    <h3>Call Us</h3>
+                    <p>Phone: (123) 456-7890<br>Toll Free: 1-800-DURABLE</p>
+                </div>
+
+                <div class="contact-card">
+                    <i>✉️</i>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:info@durablefurnitures.com" class="email-link">info@durablefurnitures.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>DURABLE FURNITURES has been providing quality furniture for over 30 years. We pride ourselves on
+                        offering the best selection and customer service.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#compare">Compare</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Brands</h3>
+                    <ul>
+                        <li><a href="#products" data-brand="#products">DURIAN</a></li>
+                        <li><a href="#products" data-brand="#ikea">IKEA</a></li>
+                        <li><a href="#products" data-brand="#ashley">Ashley</a></li>
+                        <li><a href="#products" data-brand="#ethan">Ethan Allen</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="footer-column">
+        
+    </div>
+    <ul class="social-links">
+                        <li>
+                            <a href="https://www.facebook.com/">
+                                <i class="fab fa-facebook-f"></i> 
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/accounts/emailsignup/">
+                                <i class="fab fa-instagram"></i> 
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/i/flow/signup?lang=en">
+                                <i class="fab fa-x-twitter"></i> 
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/login">
+                                <i class="fab fa-git-alt"></i> 
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 DURABLE FURNITURES | All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" data-modal="product-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-product-name">Product Name</h2>
+                <p class="product-brand" id="modal-product-brand">Brand</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-image">
+                    <img id="modal-product-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-product-details">
+                    <h3>Features</h3>
+                    <ul id="modal-product-features">
+                        </ul>
+                    <div class="modal-actions" style="margin-top:12px">
+                        <button id="modal-add-to-cart-btn" class="btn">Add to Cart</button> 
+                        <a href="#" id="download-details" class="btn" style="background:#eee;color:#333">Download Specifications</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" data-modal="order-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Place Your Order</h2>
+            </div>
+            <div class="modal-body" style="display:block;">
+                <form id="order-form" class="order-form">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="order-items">
+                            </div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span id="order-total-price-display">$0.00</span>
+                        </div>
+                    </div>
+
+                    <h3>Shipping Information</h3>
+                    <div class="form-group">
+                        <label for="shipping-name">Full Name</label>
+                        <input type="text" id="shipping-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipping-address">Address</label>
+                        <textarea id="shipping-address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shipping-city">City</label>
+                            <input type="text" id="shipping-city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-state">State</label>
+                            <input type="text" id="shipping-state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-zip">ZIP Code</label>
+                            <input type="text" id="shipping-zip" required>
+                        </div>
+                    </div>
+
+                    <h3>Payment Information</h3>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" pattern="\d{16}" title="16 digits" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/?([0-9]{2})" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" pattern="\d{3,4}" title="3 or 4 digits" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Complete Purchase</button>
+                </form>
+            </div>
+        </div>
+    </div> 
+    <script>
+        // --- 1. Product Data (Simulated Database) ---
+        const productsData = [
+        {
+                id: 1,
+                name: "Modern Leather Chair",
+                brand: "durian",
+                image: "https://interwood.pk/cdn/shop/files/AntoninExecutiveChairVisual_2105db35-a0ac-4a54-9a83-8be8f45cb6e9.jpg?v=1757596567",
+                price: 1299,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 2,
+                name: "Executive Office Chair",
+                brand: "durian",
+                image: "https://m.media-amazon.com/images/I/712IKOaEVxL._UF894,1000_QL80_.jpg",
+                price: 249,
+                features: ["Ergonomic design", "Adjustable height", "Lumbar support", "Swivel base"],
+                fullFeatures: ["Dimensions: 26\"W x 26\"D x 45\"H", "Material: Mesh back, PU leather seat", "Adjustments: Height, tilt, armrests", "Weight capacity: 250 lbs", "Color options: Black, Gray, Blue"]
+            },
+            {
+                id: 3,
+                name: "Dining Table Set",
+                brand: "ikea",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwI4MdMXP-emgLOqNzPvBYNG-mQi3_zqFutA&s",
+                price: 799,
+                features: ["Extendable table", "6 chairs included", "Scratch-resistant surface", "Easy to clean"],
+                fullFeatures: ["Dimensions: 60\"L x 36\"W x 30\"H (extends to 84\")", "Material: Solid wood tabletop, metal legs", "Chairs: Upholstered seats", "Set includes: 1 table, 6 chairs", "Color options: Oak, Walnut, White"]
+            },
+            {
+                id: 4,
+                name: "Bookshelf Unit",
+                brand: "ikea",
+                image: "https://www.thespruce.com/thmb/qACGGKL8ukOKj2Jg9Im2ekdcWtE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/ingenious-ikea-billy-bookcase-hacks-4006865-02-09db94cd18fe4d00ac4a191b57bb288b.jpg",
+                price: 199,
+                features: ["5 adjustable shelves", "Sturdy construction", "Modern design", "Easy assembly"],
+                fullFeatures: ["Dimensions: 72\"H x 31\"W x 12\"D", "Material: Engineered wood with laminate finish", "Weight capacity per shelf: 30 lbs", "Assembly required: Yes", "Color options: White, Black, Oak"]
+            },
+            {
+                id: 5,
+                name: "King Size Bed",
+                brand: "ashley",
+                image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                price: 999,
+                features: ["Solid wood frame", "Upholstered headboard", "Under-bed storage", "Easy assembly"],
+                fullFeatures: ["Dimensions: 80\"L x 76\"W x 50\"H", "Material: Solid wood frame, fabric headboard", "Mattress size: King (76\" x 80\")", "Storage: 4 large drawers", "Color options: Gray, Beige, Navy"]
+            },
+            {
+                id: 6,
+                name: "Coffee Table",
+                brand: "ashley",
+                image: "https://store.ashley.sa/cdn/shop/files/T789-1.jpg?v=1709105100&width=1946",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 7,
+                name: "Accent Chair",
+                brand: "ethan",
+                image: "https://www.quantumbazaar.com/wp-content/uploads/2021/12/ETHAN-ARM-CHAIR1.jpg",
+                price: 329,
+                features: ["Velvet upholstery", "Solid wood legs", "Comfortable cushioning", "Elegant design"],
+                fullFeatures: ["Dimensions: 28\"W x 32\"D x 32\"H", "Material: Velvet upholstery, solid wood legs", "Weight capacity: 300 lbs", "Color options: Emerald, Navy, Blush", "Care: Spot clean only"]
+            },
+            {
+                id: 8,
+                name: "Console Table",
+                brand: "ethan",
+                image: "https://ik.imagekit.io/durian1985/wp-content/uploads/2023/07/Banner-Image-30.jpg?tr=w-366,ar-1-1,pr-true,f-auto?tr=w-732,ar-1-1,pr-true,f-auto",
+                price: 249,
+                features: ["Drawer storage", "Solid wood construction", "Classic design", "Versatile use"],
+                fullFeatures: ["Dimensions: 48\"L x 16\"W x 32\"H", "Material: Solid wood with antique finish", "Storage: 2 drawers", "Assembly required: Yes", "Color options: Walnut, White, Distressed"]
+            },
+            {
+                id: 9,
+                name: "Modern Bed",
+                brand: "durian",
+                image: "data:image/jpeg;base64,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",
+                price: 1273,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 10,
+                name: "Modern Leather Sofa",
+                brand: "ikea",
+                image: "data:image/jpeg;base64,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",
+                price: 129,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 11,
+                name: "Modern Coffee Table",
+                brand: "durian",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_WknPA3ExC5FinF2klEvu0rLr2FU4GVh5_A&s",
+                price: 1229,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 12,
+                name: "Modern Dining Table set",
+                brand: "durian",
+                image: "https://images.durian.in/Durian/durian/product/800x800/528131730896276.jpg",
+                price: 1399,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 13,
+                name: "Modern Study Table",
+                brand: "ikea",
+                image: "data:image/jpeg;base64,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",
+                price: 1299,
+                features: ["Premium leather upholstery", "Solid wood frame", "Comfortable cushioning", "Modern design"],
+                fullFeatures: ["Dimensions: 84\"W x 36\"D x 32\"H", "Material: 100% genuine leather", "Frame: Solid hardwood", "Cushion: High-density foam", "Weight capacity: 600 lbs", "Color options: Black, Brown, Tan"]
+            },
+            {
+                id: 14,
+                name: "King Size Bed",
+                brand: "ashley",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-cp8LYDSX41nA4tbkwP54K6get334ncelEA&s",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 15,
+                name: "Table",
+                brand: "ashley",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDE52d8FHpAOJB2Vv8kKHfEc56Ov4HgEiG6A&s",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 16,
+                name: "Book Shelf",
+                brand: "ashley",
+                image: "data:image/jpeg;base64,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",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 17,
+                name: "Chair",
+                brand: "ethan",
+                image: "https://static.wixstatic.com/media/a1fb95_583820629df848b5a922dc35802331ab~mv2.jpg/v1/fill/w_774,h_872,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/10174%20IMG_0468.jpg",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 18,
+                name: "Table",
+                brand: "ethan",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA6L57qXDiKQl6G0m0on_A90CCko6wPQ1Nyg&s",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 19,
+                name: "Shelf",
+                brand: "ethan",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBmBl15c5dKmo8JMMPP9yL18M08x3QcfnPtg&s",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+            {
+                id: 20,
+                name: "Table",
+                brand: "ikea",
+                image: "https://tablez.pk/wp-content/uploads/2024/07/IKEA002.jpg",
+                price: 179,
+                features: ["Tempered glass top", "Metal frame", "Lower shelf", "Modern design"],
+                fullFeatures: ["Dimensions: 48\"L x 24\"W x 18\"H", "Material: Tempered glass, metal frame", "Weight capacity: 100 lbs", "Assembly required: Minimal", "Color options: Chrome, Black, Bronze"]
+            },
+        ];
+
+        let cart = [];
+        let compareList = [];
+
+        // --- 2. DOM Elements ---
+        const productsGrid = document.getElementById('products-grid');
+        const cartContainer = document.getElementById('shopping-cart');
+        const cartToggleBtn = document.getElementById('cart-toggle');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartCountSpan = document.querySelector('.cart-count');
+        const cartTotalSpan = document.getElementById('cart-total-price');
+        const emptyCartMessage = document.querySelector('.empty-cart-message');
+        const productModal = document.getElementById('product-modal');
+        const orderModal = document.getElementById('order-modal');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const compareTableBody = document.getElementById('compare-table-body');
+        const compareProductHeaders = document.getElementById('compare-product-headers');
+        const clearComparisonBtn = document.getElementById('clear-comparison-btn');
+        const mainNavUl = document.getElementById('main-nav');
+        const menuToggle = document.querySelector('.menu-toggle');
+
+        // --- 3. Core Functions ---
+
+        /** Renders a single product card HTML */
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.setAttribute('data-brand', product.brand);
+            card.innerHTML = `
+                <div class="product-img">
+                    <img src="${product.image}" alt="${product.name}">
+                    <span class="price-badge">$${product.price.toFixed(2)}</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">${product.brand}</p>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-features">${product.features.join(' | ')}</p>
+                    <div class="product-actions">
+                        <button class="view-details" data-id="${product.id}"><i class="fas fa-eye"></i> View Details</button>
+                        <button class="add-to-cart-btn" data-id="${product.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="compare-btn" data-id="${product.id}"><i class="fas fa-balance-scale"></i> Compare</button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        /** Renders all products filtered by brand */
+        function renderProducts(filterBrand = 'all') {
+            productsGrid.innerHTML = '';
+            const filteredProducts = filterBrand === 'all'
+                ? productsData
+                : productsData.filter(p => p.brand.toLowerCase() === filterBrand.toLowerCase());
+
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 50px;">No products found for this brand.</p>';
+            } else {
+                filteredProducts.forEach(product => {
+                    productsGrid.appendChild(createProductCard(product));
+                });
+            }
+            // Re-check comparison status for newly rendered cards
+            updateCompareButtonStates();
+        }
+
+        /** Handles shopping cart rendering and total calculation */
+        function renderCart() {
+            cartItemsList.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                checkoutBtn.disabled = true;
+            } else {
+                emptyCartMessage.style.display = 'none';
+                checkoutBtn.disabled = false;
+                cart.forEach(item => {
+                    const product = productsData.find(p => p.id === item.id);
+                    if (product) {
+                        const itemTotal = product.price * item.quantity;
+                        total += itemTotal;
+                        const cartItemDiv = document.createElement('div');
+                        cartItemDiv.className = 'cart-item';
+                        cartItemDiv.innerHTML = `
+                            <img src="${product.image}" alt="${product.name}" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <div class="cart-item-name">${product.name}</div>
+                                <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn decrease-qty" data-id="${item.id}">-</button>
+                                    <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                                    <button class="quantity-btn increase-qty" data-id="${item.id}">+</button>
+                                </div>
+                                <button class="remove-item" data-id="${item.id}">Remove</button>
+                            </div>
+                        `;
+                        cartItemsList.appendChild(cartItemDiv);
+                    }
+                });
+            }
+
+            cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartTotalSpan.textContent = `$${total.toFixed(2)}`;
+            localStorage.setItem('shoppingCart', JSON.stringify(cart)); // Persist cart state
+        }
+
+        /** Adds a product to the cart or increments quantity */
+        function addToCart(productId) {
+            const id = parseInt(productId);
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, quantity: 1 });
+            }
+            renderCart();
+            // Show cart sidebar
+            cartContainer.classList.add('active');
+        }
+
+        /** Updates the visual state of all 'Compare' buttons */
+        function updateCompareButtonStates() {
+             document.querySelectorAll('.compare-btn').forEach(btn => {
+                const id = parseInt(btn.dataset.id);
+                if (compareList.includes(id)) {
+                    btn.classList.add('compared');
+                    btn.innerHTML = '<i class="fas fa-check"></i> Compared';
+                } else {
+                    btn.classList.remove('compared');
+                    btn.innerHTML = '<i class="fas fa-balance-scale"></i> Compare';
+                }
+            });
+        }
+
+        /** Handles product comparison logic and rendering */
+        function toggleCompare(productId) {
+            const id = parseInt(productId);
+            const index = compareList.indexOf(id);
+
+            if (index > -1) {
+                // Remove product
+                compareList.splice(index, 1);
+            } else {
+                // Add product (limit to 4)
+                if (compareList.length < 4) {
+                    compareList.push(id);
+                } else {
+                    alert('You can only compare a maximum of 4 products.');
+                    return;
+                }
+            }
+            renderCompareTable();
+            updateCompareButtonStates();
+            localStorage.setItem('compareList', JSON.stringify(compareList)); // Persist comparison state
+        }
+
+        /** Renders the comparison table */
+        function renderCompareTable() {
+            compareTableBody.innerHTML = '';
+            compareProductHeaders.innerHTML = '<th>Feature</th>';
+
+            const productsToCompare = compareList.map(id => productsData.find(p => p.id === id)).filter(p => p);
+
+            if (productsToCompare.length === 0) {
+                compareTableBody.innerHTML = '<tr class="empty-comparison-message-row"><td colspan="5" class="empty-comparison-message">Click the \'Add to Compare\' button on any product card to begin comparison.</td></tr>';
+                clearComparisonBtn.style.display = 'none';
+                return;
+            }
+
+            clearComparisonBtn.style.display = 'inline-block';
+
+            // 1. Render Product Headers
+            productsToCompare.forEach(product => {
+                const header = document.createElement('th');
+                header.className = 'compare-product-header';
+                header.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="compare-product-image">
+                    <div>${product.name} (${product.brand})</div>
+                    <button class="remove-comparison" data-id="${product.id}">[X] Remove</button>
+                `;
+                compareProductHeaders.appendChild(header);
+            });
+            // Fill remaining header cells if less than 4 products
+            for (let i = productsToCompare.length; i < 4; i++) {
+                compareProductHeaders.innerHTML += `<th>${i > 0 ? 'Add Product' : ''}</th>`;
+            }
+
+            // 2. Determine all unique features across compared products
+            const allFeatures = ['Price', 'Brand', 'Features (Summary)'];
+            productsToCompare.forEach(p => p.features.forEach(f => {
+                if (!allFeatures.includes(f)) allFeatures.push(f);
+            }));
+
+            // 3. Render Table Body Rows
+            allFeatures.forEach(feature => {
+                const row = document.createElement('tr');
+                let rowHTML = `<td><strong>${feature}</strong></td>`;
+
+                productsToCompare.forEach(product => {
+                    let cellContent = '';
+                    if (feature === 'Price') {
+                        cellContent = `<span style="font-weight: 700; color: var(--primary);">$${product.price.toFixed(2)}</span>`;
+                    } else if (feature === 'Brand') {
+                        cellContent = product.brand;
+                    } else if (feature === 'Features (Summary)') {
+                        cellContent = product.features.join(', ');
+                    } else {
+                        // Check if the specific feature is present
+                        cellContent = product.features.includes(feature) ? '<i class="fas fa-check" style="color: green;"></i> Yes' : '<i class="fas fa-times" style="color: red;"></i> No';
+                    }
+                    rowHTML += `<td>${cellContent}</td>`;
+                });
+                
+                // Add empty cells for the remaining columns
+                for (let i = productsToCompare.length; i < 4; i++) {
+                    rowHTML += `<td>-</td>`;
+                }
+
+                row.innerHTML = rowHTML;
+                compareTableBody.appendChild(row);
+            });
+        }
+        
+        // --- 4. Event Listeners ---
+
+        // Load initial state from storage
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedCart = localStorage.getItem('shoppingCart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+            }
+            const storedCompare = localStorage.getItem('compareList');
+            if (storedCompare) {
+                compareList = JSON.parse(storedCompare).slice(0, 4); // enforce 4 limit
+            }
+
+            renderProducts();
+            renderCart();
+            renderCompareTable();
+             
+        });
+
+        // Toggle mobile navigation
+        menuToggle.addEventListener('click', () => {
+            mainNavUl.classList.toggle('show');
+        });
+
+        // Brand Filtering
+        document.querySelectorAll('.brand-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Update active state
+                document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+
+                const brand = e.target.dataset.brand;
+                renderProducts(brand);
+
+                // Scroll to products
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Universal Click Handler for dynamic content (Delegation)
+        document.addEventListener('click', (e) => {
+            const target = e.target;
+
+            // 1. Product Grid Actions
+            if (target.closest('.add-to-cart-btn')) {
+                const id = target.closest('.add-to-cart-btn').dataset.id;
+                addToCart(id);
+            } else if (target.closest('.compare-btn')) {
+                const id = target.closest('.compare-btn').dataset.id;
+                toggleCompare(id);
+            } else if (target.closest('.view-details')) {
+                const id = parseInt(target.closest('.view-details').dataset.id);
+                showProductModal(id);
+            }
+
+            // 2. Cart Actions
+            else if (target.closest('#cart-toggle')) {
+                e.preventDefault();
+                cartContainer.classList.toggle('active');
+            } else if (target.closest('#close-cart-btn')) {
+                cartContainer.classList.remove('active');
+            } else if (target.closest('.increase-qty')) {
+                const id = parseInt(target.closest('.increase-qty').dataset.id);
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity++;
+                    renderCart();
+                }
+            } else if (target.closest('.decrease-qty')) {
+                const id = parseInt(target.closest('.decrease-qty').dataset.id);
+                const item = cart.find(i => i.id === id);
+                if (item && item.quantity > 1) {
+                    item.quantity--;
+                    renderCart();
+                }
+            } else if (target.closest('.remove-item')) {
+                const id = parseInt(target.closest('.remove-item').dataset.id);
+                cart = cart.filter(i => i.id !== id);
+                renderCart();
+            }
+
+            // 3. Modal Actions (Close)
+            else if (target.closest('.close-modal')) {
+                const modalId = target.closest('.close-modal').dataset.modal;
+                document.getElementById(modalId).classList.remove('active');
+            }
+            
+            // 4. Comparison Actions
+            else if (target.closest('.remove-comparison')) {
+                const id = target.closest('.remove-comparison').dataset.id;
+                toggleCompare(id); // Use toggle to remove it
+            } else if (target.closest('#clear-comparison-btn')) {
+                compareList = [];
+                renderCompareTable();
+                updateCompareButtonStates();
+            }
+            
+        
+
+            // 5. Checkout
+            else if (target.closest('#checkout-btn')) {
+                e.preventDefault();
+                showOrderModal();
+            } else if (target.closest('#modal-add-to-cart-btn')) {
+                const id = target.closest('#modal-add-to-cart-btn').dataset.id;
+                addToCart(id);
+                productModal.classList.remove('active');
+            }
+            
+        });
+
+        // Checkout/Order Form Submission
+        document.getElementById('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Order Placed Successfully! Total: ' + document.getElementById('order-total-price-display').textContent);
+            
+            // Reset cart
+            cart = [];
+            localStorage.removeItem('shoppingCart');
+            renderCart();
+            
+            // Close modal and reset form
+            orderModal.classList.remove('active');
+            e.target.reset();
+        });
+
+
+        // --- 5. Modal Functions ---
+
+        function showProductModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-product-name').textContent = product.name;
+            document.getElementById('modal-product-brand').textContent = product.brand;
+            document.getElementById('modal-product-img').src = product.image;
+            document.getElementById('modal-add-to-cart-btn').dataset.id = product.id; // Link button to product ID
+
+            const featuresUl = document.getElementById('modal-product-features');
+            featuresUl.innerHTML = product.features.map(f => `<li>${f}</li>`).join('');
+
+            productModal.classList.add('active');
+        }
+
+        function showOrderModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add products before checking out.');
+                return;
+            }
+
+            // Close cart sidebar
+            cartContainer.classList.remove('active'); 
+
+            const orderItemsDiv = document.getElementById('order-items');
+            orderItemsDiv.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const product = productsData.find(p => p.id === item.id);
+                if (product) {
+                    const itemTotal = product.price * item.quantity;
+                    total += itemTotal;
+                    const orderItemDiv = document.createElement('div');
+                    orderItemDiv.className = 'order-item';
+                    orderItemDiv.innerHTML = `
+                        <span>${product.name} (x${item.quantity})</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    `;
+                    orderItemsDiv.appendChild(orderItemDiv);
+                }
+            });
+
+            document.getElementById('order-total-price-display').textContent = `$${total.toFixed(2)}`;
+            orderModal.classList.add('active');
+        }
+        
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the button element and the navigation list element
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const navList = document.getElementById('main-nav-list');
+        
+        // Get the hamburger icon (for changing it to an 'X' if desired)
+        const toggleIcon = menuToggleBtn.querySelector('i');
+
+        menuToggleBtn.addEventListener('click', function() {
+            // Toggle the 'show' class on the UL to reveal/hide the menu
+            navList.classList.toggle('show');
+
+            // Optional: Toggle the icon from bars (fas fa-bars) to close (fas fa-times)
+            if (navList.classList.contains('show')) {
+                toggleIcon.classList.remove('fa-bars');
+                toggleIcon.classList.add('fa-times');
+            } else {
+                toggleIcon.classList.remove('fa-times');
+                toggleIcon.classList.add('fa-bars');
+            }
+        });
+    });
+    
+        // YOUR EXISTING PRODUCT DATA
+        const productssData = [/* Your existing 20 products */];
+        
+        let carts = [];
+        let compareLists = [];
+        
+        // ============================================
+        // ALGORITHM 1: Download Product Specifications
+        // ============================================
+        function downloadProductSpecifications(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const specText = `
+PRODUCT SPECIFICATIONS
+======================================
+
+Product Name: ${product.name}
+Brand: ${product.brand.toUpperCase()}
+Price: $${product.price.toFixed(2)}
+
+FEATURES:
+--------------------------------------
+${product.features.map((feature, index) => `${index + 1}. ${feature}`).join('\n')}
+
+DETAILED SPECIFICATIONS:
+--------------------------------------
+${product.fullFeatures.map((feature, index) => `${index + 1}. ${feature}`).join('\n')}
+
+======================================
+Document Generated: ${new Date().toLocaleString()}
+© DURABLE FURNITURES ${new Date().getFullYear()}
+            `.trim();
+
+            const blob = new Blob([specText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${product.name.replace(/\s+/g, '_')}_Specifications.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Specifications downloaded successfully!');
+        }
+        
+        // ============================================
+        // ALGORITHM 2: Enhanced Comparison with Auto-Navigation
+        // ============================================
+        function toggleCompare(productId) {
+            const id = parseInt(productId);
+            const index = compareList.indexOf(id);
+
+            if (index > -1) {
+                compareList.splice(index, 1);
+            } else {
+                if (compareList.length < 4) {
+                    compareList.push(id);
+                    showNotification(`Product added to comparison! (${compareList.length}/4)`);
+                    
+                    // Navigate to compare section
+                    setTimeout(() => {
+                        const compareSection = document.getElementById('compare');
+                        if (compareSection) {
+                            compareSection.scrollIntoView({ 
+                                behavior: 'smooth', 
+                                block: 'start' 
+                            });
+                            compareSection.style.backgroundColor = '#fff3cd';
+                            setTimeout(() => {
+                                compareSection.style.backgroundColor = '';
+                            }, 1000);
+                        }
+                    }, 300);
+                } else {
+                    alert('You can only compare a maximum of 4 products.');
+                    return;
+                }
+            }
+            
+            renderCompareTable();
+            updateCompareButtonStates();
+            updateFloatingCompareButton();
+            localStorage.setItem('compareList', JSON.stringify(compareList));
+        }
+        
+        // ============================================
+        // Helper: Notification System
+        // ============================================
+        function showNotification(message) {
+            const existingNotif = document.querySelector('.custom-notification');
+            if (existingNotif) existingNotif.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // ============================================
+        // Helper: Floating Compare Button
+        // ============================================
+        function updateFloatingCompareButton() {
+            let floatingBtn = document.getElementById('floating-compare-btn');
+            
+            if (compareList.length > 0) {
+                if (!floatingBtn) {
+                    floatingBtn = document.createElement('button');
+                    floatingBtn.id = 'floating-compare-btn';
+                    floatingBtn.innerHTML = `
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="compare-count">${compareList.length}</span>
+                        View Comparison
+                    `;
+                    
+                    floatingBtn.addEventListener('click', () => {
+                        document.getElementById('compare').scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    });
+                    
+                    document.body.appendChild(floatingBtn);
+                } else {
+                    floatingBtn.querySelector('.compare-count').textContent = compareList.length;
+                }
+            } else if (floatingBtn) {
+                floatingBtn.remove();
+            }
+        }
+        
+        // ============================================
+        // Helper: Update Compare Button States
+        // ============================================
+        function updateCompareButtonStates() {
+            document.querySelectorAll('.compare-btn').forEach(btn => {
+                const id = parseInt(btn.dataset.id);
+                if (compareList.includes(id)) {
+                    btn.classList.add('compared');
+                    btn.innerHTML = '<i class="fas fa-check"></i> Compared';
+                } else {
+                    btn.classList.remove('compared');
+                    btn.innerHTML = '<i class="fas fa-balance-scale"></i> Compare';
+                }
+            });
+            
+            // Update section title
+            const compareTitle = document.querySelector('#compare .section-title h2');
+            if (compareTitle && compareList.length > 0) {
+                compareTitle.textContent = `Compare Products (${compareList.length}/4)`;
+            } else if (compareTitle) {
+                compareTitle.textContent = 'Compare Products';
+            }
+        }
+        
+        // ============================================
+        // FIXED: Load Data on Page Load
+        // ============================================
+        function initializeComparisonOnLoad() {
+            // Load compare list from localStorage
+            const storedCompare = localStorage.getItem('compareList');
+            if (storedCompare) {
+                try {
+                    compareList = JSON.parse(storedCompare).slice(0, 4);
+                } catch (e) {
+                    console.error('Error loading comparison data:', e);
+                    compareList = [];
+                }
+            }
+            
+            // Render comparison table
+            renderCompareTable();
+            updateFloatingCompareButton();
+            updateCompareButtonStates();
+        }
+        
+        // ============================================
+        // Event Listeners
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load cart
+            const storedCart = localStorage.getItem('shoppingCart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+            }
+            
+            // Initialize comparison
+            setTimeout(() => {
+                initializeComparisonOnLoad();
+            }, 100);
+            
+            renderProducts();
+            renderCart();
+        });
+        
+        // Download specifications handler
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('#download-details')) {
+                e.preventDefault();
+                const productId = parseInt(document.getElementById('modal-add-to-cart-btn').dataset.id);
+                downloadProductSpecifications(productId);
+            }
+            
+            // Clear comparison
+            if (e.target.closest('#clear-comparison-btn')) {
+                compareList = [];
+                localStorage.removeItem('compareList');
+                renderCompareTable();
+                updateCompareButtonStates();
+                updateFloatingCompareButton();
+            }
+        });
+        
+        console.log('✅ Enhanced comparison system loaded!');
+        console.log('📊 Features: Auto-scroll, Floating button, Download specs, Persistent comparison');
+
+
+    </script>
+</body>
+</html>
